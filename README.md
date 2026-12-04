@@ -10,7 +10,7 @@ Nesse projeto vocês deverão criar **o serviço e o cliente**: uma API REST com
 - Todos os participantes devem ter commits no repositório, tanto no `backend/` quanto no `frontend/`.
 - Substituam esse `README.md` com as informações do projeto e as instruções para rodar.
 - O projeto terá **duas notas**: uma para o serviço e outra para o cliente.
-- Na data da entrega o projeto deverá ser demonstrado e serão feitas perguntas referentes à implementação.
+- O serviço e o cliente devem estar publicados (veja [Deploy](#deploy)). Na data da entrega o projeto será demonstrado a partir dos endereços publicados e serão feitas perguntas referentes à implementação.
 - *Data de entrega*: 18/12/2026
 
 ## Opções de projeto
@@ -89,7 +89,7 @@ Iguais em todos os projetos, para que o cliente reaproveite o que foi visto na a
 ### Admin e dados de exemplo
 
 - Todos os *models* registrados no admin do Django, com `__str__`;
-- Uma *fixture* em `backend/api/fixtures/dados.json` (gerada com `dumpdata`) com os dados de exemplo pedidos na especificação, um administrador e pelo menos dois usuários comuns. Informe os logins e senhas no `README.md`.
+- Os dados de exemplo pedidos na especificação, um administrador e pelo menos dois usuários comuns devem estar cadastrados **no serviço publicado**, com as imagens enviadas por lá (a pasta `media/` não vai para o git). Informe os logins e senhas de teste no `README.md`.
 
 ## Requisitos do cliente (todos os projetos)
 
@@ -129,6 +129,64 @@ Em todas as telas com dados da API: indicador de carregamento, mensagem de erro 
 | **403** | "Você não tem permissão para esta ação" |
 | **404** | "Não encontrado" e volta para a lista |
 
+## Deploy
+
+O serviço e o cliente devem estar publicados e funcionando juntos.
+
+### Serviço
+
+Na máquina virtual (Linux) da Azure de vocês:
+
+- **Nome DNS**: configurem um rótulo DNS no IP público da máquina (ex.: `meu-projeto.brazilsouth.cloudapp.azure.com`) e liberem as portas 80 e 443 no grupo de segurança de rede;
+- **Gunicorn** rodando o Django (`gunicorn config.wsgi`), mantido por um serviço do `systemd` para voltar sozinho após reinícios;
+- **nginx** na frente do Gunicorn (proxy reverso), servindo também `/static/` e `/media/` direto das pastas (com `DEBUG=False` o Django não serve esses arquivos). As imagens ficam no disco da máquina e não se perdem entre deploys;
+- **HTTPS** com Let's Encrypt (`certbot --nginx`). É obrigatório: o cliente na Vercel usa HTTPS, e o navegador bloqueia requisições para uma API só em HTTP (*mixed content*);
+- Configurações de produção lidas de variáveis de ambiente (ex.: arquivo `.env` no servidor), nunca commitadas: `SECRET_KEY`, `DEBUG=False` e `ALLOWED_HOSTS` com o nome DNS;
+- `CORS_ALLOWED_ORIGINS` com o endereço do cliente na Vercel (ex.: `https://meu-projeto.vercel.app`) e `CSRF_TRUSTED_ORIGINS` com o endereço da API (para o login no admin);
+- `STATIC_ROOT` definido e `python manage.py collectstatic`, para o admin e o Swagger funcionarem;
+- Banco de dados: SQLite no servidor é suficiente (PostgreSQL é opcional);
+- Para atualizar: `git pull`, `pip install -r requirements.txt`, `migrate`, `collectstatic` e reiniciar o serviço do Gunicorn.
+
+Trecho do nginx para os arquivos e o tamanho máximo dos uploads:
+
+```nginx
+client_max_body_size 5M;
+
+location /static/ {
+    alias /caminho/para/backend/staticfiles/;
+}
+
+location /media/ {
+    alias /caminho/para/backend/media/;
+}
+
+location / {
+    proxy_pass http://unix:/run/gunicorn.sock;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
+```
+
+Com o nginx repassando o `X-Forwarded-Proto`, adicionem `SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')` no `settings.py` para as URLs das imagens saírem com `https://`.
+
+### Cliente
+
+- Publicado na [Vercel](https://vercel.com/), com **Root Directory** `frontend`;
+- Variável `VITE_API_URL` definida em **Environment Variables**, apontando para o serviço publicado (ex.: `https://meu-projeto.brazilsouth.cloudapp.azure.com/api`);
+- Um `frontend/vercel.json` que faz todas as rotas abrirem o `index.html`. Sem ele, recarregar uma página como `/livros/3` dá **404**, porque essas rotas só existem no React Router:
+
+```json
+{
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
+```
+
+### No `README.md` do grupo
+
+- Endereços do serviço, da documentação (`/api/docs/`) e do cliente;
+- Logins e senhas de teste (administrador e usuários comuns);
+- Instruções para rodar localmente (backend e frontend).
+
 ## Critérios comuns de avaliação
 
 ### Serviço
@@ -138,7 +196,8 @@ Em todas as telas com dados da API: indicador de carregamento, mensagem de erro 
 - [ ] Permissões: usuário comum não vê nem altera dados de outro usuário; catálogo só alterado pelo administrador;
 - [ ] Autenticação JWT com cadastro, login, renovação, perfil e alteração de senha;
 - [ ] Paginação, upload de imagens e documentação em `/api/docs/`;
-- [ ] *Fixture* com os dados de exemplo e `README.md` com as instruções para rodar.
+- [ ] Serviço publicado, com `DEBUG=False`, admin e documentação funcionando e os dados de exemplo (com imagens);
+- [ ] `README.md` com os endereços, os logins de teste e as instruções para rodar.
 
 ### Cliente
 
@@ -147,8 +206,5 @@ Em todas as telas com dados da API: indicador de carregamento, mensagem de erro 
 - [ ] Renovação automática do token e rotas protegidas;
 - [ ] Navegação e botões guiados por `is_staff` e pelo status de cada registro;
 - [ ] Formulários com validação e mensagens de erro da API por campo;
-- [ ] Interface estilizada e responsiva.
-
-### Extra
-
-- Deploy do serviço (ex.: PythonAnywhere ou Render) e do cliente (Vercel), funcionando juntos.
+- [ ] Interface estilizada e responsiva;
+- [ ] Cliente publicado na Vercel, usando o serviço publicado, com recarregamento de páginas funcionando.
