@@ -5,7 +5,7 @@ Nesse projeto vocês deverão criar **o serviço e o cliente**: uma API REST com
 ## Instruções
 
 - Criem um fork desse repositório (um por grupo). No momento da criação do fork mudem o nome do repositório para o nome do projeto de vocês.
-- Grupos de no máximo 2 pessoas.
+- Grupos de no máximo 3 pessoas.
 - Na pasta `docs/` estão as especificações de cada projeto. Sigam a destinada ao seu grupo.
 - Todos os participantes devem ter commits no repositório, tanto no `backend/` quanto no `frontend/`.
 - Substituam esse `README.md` com as informações do projeto e as instruções para rodar.
