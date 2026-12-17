@@ -8,56 +8,56 @@ Construir a API REST (Django REST Framework) e o app web (React) descritos neste
 
 ## 2. Perfis de usuário
 
-| Perfil | Como é identificado | O que faz |
-|--------|---------------------|-----------|
-| Visitante | sem login | consulta o cardápio |
-| Cliente | usuário comum | faz, cancela e avalia pedidos |
-| Administrador | `is_staff` | gerencia o cardápio; avança e cancela pedidos |
+| Perfil        | Como é identificado | O que faz                                     |
+| ------------- | ------------------- | --------------------------------------------- |
+| Visitante     | sem login           | consulta o cardápio                           |
+| Cliente       | usuário comum       | faz, cancela e avalia pedidos                 |
+| Administrador | `is_staff`          | gerencia o cardápio; avança e cancela pedidos |
 
 ## 3. Modelos
 
 ### Categoria
 
-| Campo | Tipo | Regras |
-|-------|------|--------|
-| `nome` | texto (50) | obrigatório, único |
-| `ordem` | inteiro | posição no cardápio; lista ordenada por ele |
+| Campo   | Tipo       | Regras                                      |
+| ------- | ---------- | ------------------------------------------- |
+| `nome`  | texto (50) | obrigatório, único                          |
+| `ordem` | inteiro    | posição no cardápio; lista ordenada por ele |
 
 ### Produto
 
-| Campo | Tipo | Regras |
-|-------|------|--------|
-| `categoria` | FK → Categoria | obrigatório |
-| `nome` | texto (100) | obrigatório |
-| `descricao` | texto longo | opcional |
-| `preco` | decimal (8, 2) | maior que zero |
-| `imagem` | imagem | opcional |
-| `disponivel` | booleano | padrão `true`; produto indisponível aparece esmaecido e não pode ser pedido |
+| Campo        | Tipo           | Regras                                                                      |
+| ------------ | -------------- | --------------------------------------------------------------------------- |
+| `categoria`  | FK → Categoria | obrigatório                                                                 |
+| `nome`       | texto (100)    | obrigatório                                                                 |
+| `descricao`  | texto longo    | opcional                                                                    |
+| `preco`      | decimal (8, 2) | maior que zero                                                              |
+| `imagem`     | imagem         | opcional                                                                    |
+| `disponivel` | booleano       | padrão `true`; produto indisponível aparece esmaecido e não pode ser pedido |
 
 ### Pedido
 
-| Campo | Tipo | Regras |
-|-------|------|--------|
-| `cliente` | FK → User | o usuário logado (somente leitura) |
-| `status` | escolha | `recebido`, `em_preparo`, `pronto`, `entregue`, `cancelado` (somente leitura) |
-| `tipo` | escolha | `retirada` ou `mesa` |
-| `mesa` | inteiro | obrigatório se `tipo = mesa`, entre 1 e 30 |
-| `observacoes` | texto longo | opcional |
-| `criado_em` | data e hora | automático |
-| `itens` | lista de ItemPedido | aninhada no *serializer*, ao menos um item |
-| `total` | calculado (somente leitura) | soma de `quantidade × preco_unitario` dos itens |
-| `nota`, `comentario` | inteiro (1 a 5), texto | preenchidos pela ação `avaliar` |
+| Campo                | Tipo                        | Regras                                                                        |
+| -------------------- | --------------------------- | ----------------------------------------------------------------------------- |
+| `cliente`            | FK → User                   | o usuário logado (somente leitura)                                            |
+| `status`             | escolha                     | `recebido`, `em_preparo`, `pronto`, `entregue`, `cancelado` (somente leitura) |
+| `tipo`               | escolha                     | `retirada` ou `mesa`                                                          |
+| `mesa`               | inteiro                     | obrigatório se `tipo = mesa`, entre 1 e 30                                    |
+| `observacoes`        | texto longo                 | opcional                                                                      |
+| `criado_em`          | data e hora                 | automático                                                                    |
+| `itens`              | lista de ItemPedido         | aninhada no _serializer_, ao menos um item                                    |
+| `total`              | calculado (somente leitura) | soma de `quantidade × preco_unitario` dos itens                               |
+| `nota`, `comentario` | inteiro (1 a 5), texto      | preenchidos pela ação `avaliar`                                               |
 
 ### ItemPedido
 
-| Campo | Tipo | Regras |
-|-------|------|--------|
-| `pedido` | FK → Pedido | definido pela API |
-| `produto` | FK → Produto | obrigatório, `disponivel = true` |
-| `quantidade` | inteiro | 1 a 20 |
-| `preco_unitario` | decimal | copiado do produto no momento do pedido (somente leitura) |
+| Campo            | Tipo         | Regras                                                    |
+| ---------------- | ------------ | --------------------------------------------------------- |
+| `pedido`         | FK → Pedido  | definido pela API                                         |
+| `produto`        | FK → Produto | obrigatório, `disponivel = true`                          |
+| `quantidade`     | inteiro      | 1 a 20                                                    |
+| `preco_unitario` | decimal      | copiado do produto no momento do pedido (somente leitura) |
 
-O pedido é criado em uma única requisição, com os itens aninhados: o *serializer* do pedido sobrescreve `create` para criar os itens. Cada item retorna também `produto_nome`.
+O pedido é criado em uma única requisição, com os itens aninhados: o _serializer_ do pedido sobrescreve `create` para criar os itens. Cada item retorna também `produto_nome`.
 
 ## 4. Regras de negócio
 
@@ -69,28 +69,28 @@ O pedido é criado em uma única requisição, com os itens aninhados: o *serial
 
 ## 5. Endpoints
 
-| Método | Endpoint | Quem | Descrição |
-|--------|----------|------|-----------|
-| GET | `/categorias/` | Público | lista categorias por `ordem` |
-| POST, PATCH, DELETE | `/categorias/`, `/categorias/{id}/` | Admin | gerencia categorias |
-| GET | `/produtos/` | Público | lista produtos |
-| GET | `/produtos/{id}/` | Público | detalhe |
-| POST, PATCH, DELETE | `/produtos/`, `/produtos/{id}/` | Admin | gerencia produtos (multipart para a imagem) |
-| GET | `/cardapio/` | Público | categorias com os produtos de cada uma aninhados (sem paginação) |
-| GET | `/pedidos/` | Logado | cliente: os seus; admin: todos |
-| POST | `/pedidos/` | Cliente | `{tipo, mesa, observacoes, itens: [{produto, quantidade}]}`: cria com status `recebido` |
-| GET | `/pedidos/{id}/` | Dono ou admin | detalhe com itens e total |
-| POST | `/pedidos/{id}/avancar/` | Admin | `recebido` → `em_preparo` → `pronto` → `entregue` (um passo por chamada) |
-| POST | `/pedidos/{id}/cancelar/` | Dono ou admin | ver regra de cancelamento |
-| POST | `/pedidos/{id}/avaliar/` | Dono | `{nota, comentario}` em `entregue` sem nota |
-| GET | `/produtos/mais-pedidos/` | Admin | os 5 produtos com maior quantidade vendida em pedidos entregues, com a quantidade |
+| Método              | Endpoint                            | Quem          | Descrição                                                                               |
+| ------------------- | ----------------------------------- | ------------- | --------------------------------------------------------------------------------------- |
+| GET                 | `/categorias/`                      | Público       | lista categorias por `ordem`                                                            |
+| POST, PATCH, DELETE | `/categorias/`, `/categorias/{id}/` | Admin         | gerencia categorias                                                                     |
+| GET                 | `/produtos/`                        | Público       | lista produtos                                                                          |
+| GET                 | `/produtos/{id}/`                   | Público       | detalhe                                                                                 |
+| POST, PATCH, DELETE | `/produtos/`, `/produtos/{id}/`     | Admin         | gerencia produtos (multipart para a imagem)                                             |
+| GET                 | `/cardapio/`                        | Público       | categorias com os produtos de cada uma aninhados (sem paginação)                        |
+| GET                 | `/pedidos/`                         | Logado        | cliente: os seus; admin: todos                                                          |
+| POST                | `/pedidos/`                         | Cliente       | `{tipo, mesa, observacoes, itens: [{produto, quantidade}]}`: cria com status `recebido` |
+| GET                 | `/pedidos/{id}/`                    | Dono ou admin | detalhe com itens e total                                                               |
+| POST                | `/pedidos/{id}/avancar/`            | Admin         | `recebido` → `em_preparo` → `pronto` → `entregue` (um passo por chamada)                |
+| POST                | `/pedidos/{id}/cancelar/`           | Dono ou admin | ver regra de cancelamento                                                               |
+| POST                | `/pedidos/{id}/avaliar/`            | Dono          | `{nota, comentario}` em `entregue` sem nota                                             |
+| GET                 | `/produtos/mais-pedidos/`           | Admin         | os 5 produtos com maior quantidade vendida em pedidos entregues, com a quantidade       |
 
 ### Filtros
 
-| Endpoint | Filtros | Busca (`search`) | Ordenação (`ordering`) |
-|----------|---------|------------------|------------------------|
-| `/produtos/` | `categoria`, `disponivel`, `preco_max` | `nome`, `descricao` | `nome`, `preco` |
-| `/pedidos/` | `status`, `tipo`, `data` (dia do `criado_em`) | nome do cliente (admin) | `criado_em` |
+| Endpoint     | Filtros                                       | Busca (`search`)        | Ordenação (`ordering`) |
+| ------------ | --------------------------------------------- | ----------------------- | ---------------------- |
+| `/produtos/` | `categoria`, `disponivel`, `preco_max`        | `nome`, `descricao`     | `nome`, `preco`        |
+| `/pedidos/`  | `status`, `tipo`, `data` (dia do `criado_em`) | nome do cliente (admin) | `criado_em`            |
 
 ## 6. Ciclo de vida
 
@@ -112,21 +112,21 @@ Telas identificadas por perfil: **V** (visitante e todos), **C** (cliente) e **A
 
 ### Resumo
 
-| ID | Tela | Perfil |
-|----|------|--------|
-| V1 | Cardápio | Todos |
-| V2 | Detalhe do produto | Todos |
-| C1 | Sacola | Cliente |
-| C2 | Pedido enviado | Cliente |
-| C3 | Meus pedidos | Cliente |
-| C4 | Acompanhar pedido | Cliente |
-| C5 | Avaliar | Cliente |
-| A1 | Cozinha | Administrador |
-| A2 | Pedidos (administrador) | Administrador |
-| A3 | Detalhe do pedido (administrador) | Administrador |
-| A4 | Produtos (administrador) | Administrador |
-| A5 | Novo / editar produto | Administrador |
-| A6 | Categorias | Administrador |
+| ID  | Tela                              | Perfil        |
+| --- | --------------------------------- | ------------- |
+| V1  | Cardápio                          | Todos         |
+| V2  | Detalhe do produto                | Todos         |
+| C1  | Sacola                            | Cliente       |
+| C2  | Pedido enviado                    | Cliente       |
+| C3  | Meus pedidos                      | Cliente       |
+| C4  | Acompanhar pedido                 | Cliente       |
+| C5  | Avaliar                           | Cliente       |
+| A1  | Cozinha                           | Administrador |
+| A2  | Pedidos (administrador)           | Administrador |
+| A3  | Detalhe do pedido (administrador) | Administrador |
+| A4  | Produtos (administrador)          | Administrador |
+| A5  | Novo / editar produto             | Administrador |
+| A6  | Categorias                        | Administrador |
 
 ### V1. Cardápio
 
@@ -237,11 +237,19 @@ Telas identificadas por perfil: **V** (visitante e todos), **C** (cliente) e **A
 - 4 categorias (Lanches, Porções, Bebidas, Sobremesas) e 16 produtos com imagens, 2 indisponíveis;
 - Pedidos em todos os status, com mais de um item, alguns avaliados.
 
+Para carregar os dados em um banco vazio, após as migrações, execute na pasta `backend`:
+
+```bash
+python manage.py loaddata fixtures/dados.json
+```
+
+As imagens referenciadas pelo fixture já estão em `backend/media/produtos/`
+
 ## 9. Critérios de aceitação
 
 ### Serviço
 
-- [ ] *Models*, endpoints e filtros desta especificação;
+- [ ] _Models_, endpoints e filtros desta especificação;
 - [ ] Criação do pedido com itens aninhados em uma única requisição, com preço congelado e `total` calculado;
 - [ ] `/cardapio/` com produtos aninhados e `/produtos/mais-pedidos/` com agregação;
 - [ ] Ações `avancar`, `cancelar` e `avaliar` com as regras de cada perfil;

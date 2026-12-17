@@ -1,0 +1,466 @@
+[
+  {
+    "model": "usuarios.usuario",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$d791ByjKQo5DtbWpkyY9Fm$Ng4SFMmlY+g7+czKljJjgqUoXVoXAfNryVHJe4YUKlI=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "ana@example.com",
+      "first_name": "Ana",
+      "last_name": "Silva",
+      "email": "ana@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-01T12:00:00-03:00",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "usuarios.usuario",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$d791ByjKQo5DtbWpkyY9Fm$Ng4SFMmlY+g7+czKljJjgqUoXVoXAfNryVHJe4YUKlI=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "bruno@example.com",
+      "first_name": "Bruno",
+      "last_name": "Souza",
+      "email": "bruno@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-02T12:00:00-03:00",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "pedidos.categoria",
+    "pk": 1,
+    "fields": {
+      "nome": "Lanches",
+      "ordem": 1
+    }
+  },
+  {
+    "model": "pedidos.categoria",
+    "pk": 2,
+    "fields": {
+      "nome": "Porções",
+      "ordem": 2
+    }
+  },
+  {
+    "model": "pedidos.categoria",
+    "pk": 3,
+    "fields": {
+      "nome": "Bebidas",
+      "ordem": 3
+    }
+  },
+  {
+    "model": "pedidos.categoria",
+    "pk": 4,
+    "fields": {
+      "nome": "Sobremesas",
+      "ordem": 4
+    }
+  },
+  {
+    "model": "pedidos.produto",
+    "pk": 1,
+    "fields": {
+      "categoria": 1,
+      "nome": "X-Burger",
+      "descricao": "Hambúrguer artesanal, queijo, alface, tomate e molho da casa.",
+      "preco": "24.90",
+      "imagem": "produtos/x-burger.jpg",
+      "disponivel": true
+    }
+  },
+  {
+    "model": "pedidos.produto",
+    "pk": 2,
+    "fields": {
+      "categoria": 1,
+      "nome": "X-Salada",
+      "descricao": "Hambúrguer, queijo, alface, tomate e maionese temperada.",
+      "preco": "27.50",
+      "imagem": "produtos/x-salada.jpg",
+      "disponivel": true
+    }
+  },
+  {
+    "model": "pedidos.produto",
+    "pk": 3,
+    "fields": {
+      "categoria": 1,
+      "nome": "Cheeseburger Duplo",
+      "descricao": "Dois hambúrgueres, cheddar, cebola caramelizada e molho especial.",
+      "preco": "32.00",
+      "imagem": "produtos/cheeseburger-duplo.jpg",
+      "disponivel": true
+    }
+  },
+  {
+    "model": "pedidos.produto",
+    "pk": 4,
+    "fields": {
+      "categoria": 1,
+      "nome": "Hambúrguer Veggie",
+      "descricao": "Hambúrguer de grão-de-bico, queijo, rúcula e molho de ervas.",
+      "preco": "29.90",
+      "imagem": "produtos/hamburguer-veggie.jpg",
+      "disponivel": true
+    }
+  },
+  {
+    "model": "pedidos.produto",
+    "pk": 5,
+    "fields": {
+      "categoria": 2,
+      "nome": "Batata Frita",
+      "descricao": "Porção de batatas crocantes com sal da casa.",
+      "preco": "18.00",
+      "imagem": "produtos/batata-frita.jpg",
+      "disponivel": true
+    }
+  },
+  {
+    "model": "pedidos.produto",
+    "pk": 6,
+    "fields": {
+      "categoria": 2,
+      "nome": "Onion Rings",
+      "descricao": "Anéis de cebola empanados, acompanhados de molho barbecue.",
+      "preco": "21.00",
+      "imagem": "produtos/onion-rings.jpg",
+      "disponivel": true
+    }
+  },
+  {
+    "model": "pedidos.produto",
+    "pk": 7,
+    "fields": {
+      "categoria": 2,
+      "nome": "Frango Crocante",
+      "descricao": "Tiras de frango empanadas com molho especial.",
+      "preco": "28.00",
+      "imagem": "produtos/frango-crocante.jpg",
+      "disponivel": true
+    }
+  },
+  {
+    "model": "pedidos.produto",
+    "pk": 8,
+    "fields": {
+      "categoria": 2,
+      "nome": "Calabresa Acebolada",
+      "descricao": "Calabresa acebolada servida com pão fatiado.",
+      "preco": "31.00",
+      "imagem": "produtos/calabresa-acebolada.jpg",
+      "disponivel": false
+    }
+  },
+  {
+    "model": "pedidos.produto",
+    "pk": 9,
+    "fields": {
+      "categoria": 3,
+      "nome": "Refrigerante Lata",
+      "descricao": "Lata de refrigerante gelado, 350 ml.",
+      "preco": "6.00",
+      "imagem": "produtos/refrigerante-lata.jpg",
+      "disponivel": true
+    }
+  },
+  {
+    "model": "pedidos.produto",
+    "pk": 10,
+    "fields": {
+      "categoria": 3,
+      "nome": "Suco de Laranja",
+      "descricao": "Suco natural de laranja, 300 ml.",
+      "preco": "10.00",
+      "imagem": "produtos/suco-laranja.jpg",
+      "disponivel": true
+    }
+  },
+  {
+    "model": "pedidos.produto",
+    "pk": 11,
+    "fields": {
+      "categoria": 3,
+      "nome": "Milk-shake de Chocolate",
+      "descricao": "Milk-shake cremoso de chocolate, 400 ml.",
+      "preco": "18.00",
+      "imagem": "produtos/milk-shake-chocolate.jpg",
+      "disponivel": true
+    }
+  },
+  {
+    "model": "pedidos.produto",
+    "pk": 12,
+    "fields": {
+      "categoria": 3,
+      "nome": "Água Mineral",
+      "descricao": "Garrafa de água mineral sem gás, 500 ml.",
+      "preco": "4.50",
+      "imagem": "produtos/agua-mineral.jpg",
+      "disponivel": true
+    }
+  },
+  {
+    "model": "pedidos.produto",
+    "pk": 13,
+    "fields": {
+      "categoria": 4,
+      "nome": "Brownie com Sorvete",
+      "descricao": "Brownie de chocolate servido com uma bola de sorvete.",
+      "preco": "19.00",
+      "imagem": "produtos/brownie-com-sorvete.jpg",
+      "disponivel": false
+    }
+  },
+  {
+    "model": "pedidos.produto",
+    "pk": 14,
+    "fields": {
+      "categoria": 4,
+      "nome": "Pudim",
+      "descricao": "Pudim de leite condensado com calda de caramelo.",
+      "preco": "12.00",
+      "imagem": "produtos/pudim.jpg",
+      "disponivel": true
+    }
+  },
+  {
+    "model": "pedidos.produto",
+    "pk": 15,
+    "fields": {
+      "categoria": 4,
+      "nome": "Petit Gâteau",
+      "descricao": "Bolo de chocolate com centro cremoso, acompanhado de sorvete.",
+      "preco": "22.00",
+      "imagem": "produtos/petit-gateau.jpg",
+      "disponivel": true
+    }
+  },
+  {
+    "model": "pedidos.produto",
+    "pk": 16,
+    "fields": {
+      "categoria": 4,
+      "nome": "Churros",
+      "descricao": "Churros com açúcar e canela, recheados com doce de leite.",
+      "preco": "15.00",
+      "imagem": "produtos/churros.jpg",
+      "disponivel": true
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 1,
+    "fields": {
+      "cliente": 1,
+      "status": "recebido",
+      "tipo": "mesa",
+      "mesa": 4,
+      "observacoes": "Sem cebola, por favor.",
+      "criado_em": "2026-12-16T18:10:00-03:00",
+      "nota": null,
+      "comentario": ""
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 2,
+    "fields": {
+      "cliente": 1,
+      "status": "em_preparo",
+      "tipo": "retirada",
+      "mesa": null,
+      "observacoes": "",
+      "criado_em": "2026-12-16T18:30:00-03:00",
+      "nota": null,
+      "comentario": ""
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 3,
+    "fields": {
+      "cliente": 1,
+      "status": "entregue",
+      "tipo": "mesa",
+      "mesa": 2,
+      "observacoes": "",
+      "criado_em": "2026-12-15T19:00:00-03:00",
+      "nota": 5,
+      "comentario": "Tudo muito gostoso e chegou rápido!"
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 4,
+    "fields": {
+      "cliente": 2,
+      "status": "pronto",
+      "tipo": "retirada",
+      "mesa": null,
+      "observacoes": "Retirada no balcão.",
+      "criado_em": "2026-12-16T19:05:00-03:00",
+      "nota": null,
+      "comentario": ""
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 5,
+    "fields": {
+      "cliente": 2,
+      "status": "entregue",
+      "tipo": "mesa",
+      "mesa": 7,
+      "observacoes": "",
+      "criado_em": "2026-12-14T20:20:00-03:00",
+      "nota": 4,
+      "comentario": "Gostei bastante; a batata podia vir mais quente."
+    }
+  },
+  {
+    "model": "pedidos.pedido",
+    "pk": 6,
+    "fields": {
+      "cliente": 2,
+      "status": "cancelado",
+      "tipo": "retirada",
+      "mesa": null,
+      "observacoes": "Cliente precisou cancelar.",
+      "criado_em": "2026-12-13T17:45:00-03:00",
+      "nota": null,
+      "comentario": ""
+    }
+  },
+  {
+    "model": "pedidos.itempedido",
+    "pk": 1,
+    "fields": {
+      "pedido": 1,
+      "produto": 1,
+      "quantidade": 2,
+      "preco_unitario": "24.90"
+    }
+  },
+  {
+    "model": "pedidos.itempedido",
+    "pk": 2,
+    "fields": {
+      "pedido": 1,
+      "produto": 5,
+      "quantidade": 1,
+      "preco_unitario": "18.00"
+    }
+  },
+  {
+    "model": "pedidos.itempedido",
+    "pk": 3,
+    "fields": {
+      "pedido": 2,
+      "produto": 3,
+      "quantidade": 1,
+      "preco_unitario": "32.00"
+    }
+  },
+  {
+    "model": "pedidos.itempedido",
+    "pk": 4,
+    "fields": {
+      "pedido": 2,
+      "produto": 10,
+      "quantidade": 2,
+      "preco_unitario": "10.00"
+    }
+  },
+  {
+    "model": "pedidos.itempedido",
+    "pk": 5,
+    "fields": {
+      "pedido": 3,
+      "produto": 2,
+      "quantidade": 1,
+      "preco_unitario": "27.50"
+    }
+  },
+  {
+    "model": "pedidos.itempedido",
+    "pk": 6,
+    "fields": {
+      "pedido": 3,
+      "produto": 11,
+      "quantidade": 1,
+      "preco_unitario": "18.00"
+    }
+  },
+  {
+    "model": "pedidos.itempedido",
+    "pk": 7,
+    "fields": {
+      "pedido": 4,
+      "produto": 4,
+      "quantidade": 1,
+      "preco_unitario": "29.90"
+    }
+  },
+  {
+    "model": "pedidos.itempedido",
+    "pk": 8,
+    "fields": {
+      "pedido": 4,
+      "produto": 9,
+      "quantidade": 1,
+      "preco_unitario": "6.00"
+    }
+  },
+  {
+    "model": "pedidos.itempedido",
+    "pk": 9,
+    "fields": {
+      "pedido": 5,
+      "produto": 6,
+      "quantidade": 1,
+      "preco_unitario": "21.00"
+    }
+  },
+  {
+    "model": "pedidos.itempedido",
+    "pk": 10,
+    "fields": {
+      "pedido": 5,
+      "produto": 14,
+      "quantidade": 2,
+      "preco_unitario": "12.00"
+    }
+  },
+  {
+    "model": "pedidos.itempedido",
+    "pk": 11,
+    "fields": {
+      "pedido": 6,
+      "produto": 12,
+      "quantidade": 1,
+      "preco_unitario": "4.50"
+    }
+  },
+  {
+    "model": "pedidos.itempedido",
+    "pk": 12,
+    "fields": {
+      "pedido": 6,
+      "produto": 16,
+      "quantidade": 1,
+      "preco_unitario": "15.00"
+    }
+  }
+]

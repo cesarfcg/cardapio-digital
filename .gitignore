@@ -6,6 +6,11 @@ __pycache__/
 *.py[cod]
 *.sqlite3
 media/
+!backend/media/
+backend/media/*
+!backend/media/produtos/
+backend/media/produtos/*
+!backend/media/produtos/*.jpg
 staticfiles/
 .pytest_cache/
 .ruff_cache/
