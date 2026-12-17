@@ -20,6 +20,7 @@ import { Carregando, Erro } from "../../components/PageFeedback";
 import { TituloPagina } from "../../components/TituloPagina";
 import { atualizarProduto, listarProdutos, listarProdutosMaisPedidos } from "../../services/produtoService";
 import { formatarMoeda } from "../../utils/formatacao";
+import AddIcon from '@mui/icons-material/Add';
 
 export function Produtos() {
   const [produtos, setProdutos] = useState([]);
@@ -69,7 +70,8 @@ export function Produtos() {
     <Stack spacing={3}>
       <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" spacing={2}>
         <TituloPagina>Produtos</TituloPagina>
-        <Button component={RouterLink} to="/admin/produtos/novo" variant="contained">
+        <Button component={RouterLink} to="/admin/produtos/novo" variant="contained" style={{ "margin-left": "auto" }}>
+          <AddIcon sx={{ mr: 1 }} />
           Novo produto
         </Button>
       </Stack>

@@ -16,16 +16,22 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import dayjs from "dayjs";
+import "dayjs/locale/pt-br";
 import { useNavigate } from "react-router-dom";
 import { Carregando, Erro } from "../../components/PageFeedback";
 import { TituloPagina } from "../../components/TituloPagina";
 import { listarPedidos, obterPaginaPedidos, obterTotalVendido } from "../../services/pedidoService";
 import { formatarData, formatarMoeda, hojeLocal, statusPedido } from "../../utils/formatacao";
+import FilterListAltIcon from "@mui/icons-material/FilterListAlt";
 
 export function Pedidos() {
   const navegar = useNavigate();
   const [status, setStatus] = useState("");
-  const [data, setData] = useState(hojeLocal());
+  const [data, setData] = useState(() => dayjs(hojeLocal()));
   const [busca, setBusca] = useState("");
   const [pedidos, setPedidos] = useState([]);
   const [proxima, setProxima] = useState(null);
@@ -38,13 +44,14 @@ export function Pedidos() {
     setCarregando(true);
     setErro(null);
     try {
+      const dataFormatada = data?.isValid() ? data.format("YYYY-MM-DD") : undefined;
       const [pagina, total] = await Promise.all([
         listarPedidos({
           ...(status ? { status } : {}),
-          ...(data ? { data } : {}),
+          ...(dataFormatada ? { data: dataFormatada } : {}),
           ...(busca ? { search: busca } : {}),
         }),
-        obterTotalVendido(data),
+        obterTotalVendido(dataFormatada),
       ]);
       setPedidos(pagina.results);
       setProxima(pagina.next);
@@ -87,15 +94,20 @@ export function Pedidos() {
             ))}
           </Select>
         </FormControl>
-        <TextField
-          label="Dia"
-          type="date"
-          value={data}
-          onChange={(evento) => setData(evento.target.value)}
-          InputLabelProps={{ shrink: true }}
-        />
+        <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="pt-br">
+          <DatePicker
+            label="Dia"
+            format="DD/MM/YYYY"
+            value={data}
+            onChange={(novaData) => {
+              if (!novaData || novaData.isValid()) setData(novaData);
+            }}
+            slotProps={{ field: { clearable: true } }}
+          />
+        </LocalizationProvider>
         <TextField label="Buscar cliente" value={busca} onChange={(evento) => setBusca(evento.target.value)} />
         <Button type="submit" variant="contained">
+          <FilterListAltIcon sx={{ mr: 1 }} />
           Filtrar
         </Button>
       </Paper>

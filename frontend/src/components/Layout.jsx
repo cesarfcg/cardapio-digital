@@ -3,6 +3,7 @@ import { Link as RouterLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { useCart } from "../contexts/CartContext";
 import { Erro } from "./PageFeedback";
+import LogoutIcon from "@mui/icons-material/Logout";
 
 export function Layout() {
   const { usuario, sair, erroInicial, carregarUsuario } = useAuth();
@@ -56,6 +57,7 @@ export function Layout() {
                 Perfil
               </Button>
               <Button color="error" variant="contained" onClick={encerrarSessao}>
+                <LogoutIcon sx={{ mr: 1 }} />
                 Sair
               </Button>
             </>

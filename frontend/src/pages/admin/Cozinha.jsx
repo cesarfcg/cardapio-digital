@@ -8,15 +8,15 @@ import { avancarPedido, cancelarPedido } from "../../services/pedidoService";
 import { hojeLocal } from "../../utils/formatacao";
 
 const etapasCozinha = [
-  { status: "recebido", titulo: "Recebidos", proximo: "Avan?ar para preparo" },
+  { status: "recebido", titulo: "Recebidos", proximo: "Avançar para preparo" },
   { status: "em_preparo", titulo: "Em preparo", proximo: "Marcar como pronto" },
   { status: "pronto", titulo: "Prontos", proximo: "Marcar como entregue" },
 ];
 
 function tempoDesde(data) {
   const minutos = Math.max(0, Math.floor((Date.now() - new Date(data)) / 60000));
-  if (minutos < 60) return `h? ${minutos} min`;
-  return `h? ${Math.floor(minutos / 60)} h ${minutos % 60} min`;
+  if (minutos < 60) return `${minutos} min`;
+  return `${Math.floor(minutos / 60)} h ${minutos % 60} min`;
 }
 
 export function Cozinha() {
