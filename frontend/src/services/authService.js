@@ -30,6 +30,13 @@ export async function obterUsuario() {
   return api('/auth/eu/')
 }
 
+export async function atualizarPerfil(nome) {
+  return api('/auth/eu/', {
+    method: 'PATCH',
+    body: { nome },
+  })
+}
+
 export async function alterarSenha(senhaAtual, novaSenha) {
   return api('/auth/alterar-senha/', {
     method: 'POST',

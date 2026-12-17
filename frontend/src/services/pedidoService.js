@@ -15,6 +15,10 @@ export async function listarPedidos(filtros = {}) {
   return api(`/pedidos/${montarConsulta(filtros)}`)
 }
 
+export async function obterPaginaPedidos(endereco) {
+  return api(endereco)
+}
+
 export async function obterPedido(id) {
   return api(`/pedidos/${id}/`)
 }
