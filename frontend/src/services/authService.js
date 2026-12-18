@@ -11,7 +11,7 @@ export async function autenticarUsuario(credentials) {
   const tokens = await api('/auth/login/', {
     method: 'POST',
     body: {
-      username: credentials.email,
+      username: credentials.username,
       password: credentials.password,
     },
   })

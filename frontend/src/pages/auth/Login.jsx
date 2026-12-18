@@ -8,7 +8,7 @@ import { useAuth } from "../../contexts/AuthContext";
 export function Login() {
   const { usuario, entrar } = useAuth();
   const navegar = useNavigate();
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState(null);
   const [enviando, setEnviando] = useState(false);
@@ -20,7 +20,7 @@ export function Login() {
     setErro(null);
     setEnviando(true);
     try {
-      await entrar(email, senha);
+      await entrar(username, senha);
       navegar("/");
     } catch (falha) {
       setErro(falha);
@@ -34,11 +34,10 @@ export function Login() {
       <Stack component="form" spacing={2} onSubmit={enviar}>
         {erro && <Erro erro={erro} />}
         <TextField
-          label="E-mail"
-          type="email"
-          autoComplete="email"
-          value={email}
-          onChange={(evento) => setEmail(evento.target.value)}
+          label="Usuário"
+          autoComplete="username"
+          value={username}
+          onChange={(evento) => setUsername(evento.target.value)}
           required
         />
         <TextField

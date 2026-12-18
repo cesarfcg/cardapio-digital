@@ -27,8 +27,8 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
-  async function entrar(email, senha) {
-    await autenticarUsuario({ email, password: senha });
+  async function entrar(username, senha) {
+    await autenticarUsuario({ username, password: senha });
     const usuarioAtual = await obterUsuario();
     setUsuario(usuarioAtual);
     setErroInicial(null);
