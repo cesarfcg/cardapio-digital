@@ -34,7 +34,8 @@ export function Login() {
       <Stack component="form" spacing={2} onSubmit={enviar}>
         {erro && <Erro erro={erro} />}
         <TextField
-          label="Usuário"
+          label="E-mail"
+          type="email"
           autoComplete="username"
           value={username}
           onChange={(evento) => setUsername(evento.target.value)}
