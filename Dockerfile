@@ -4,11 +4,12 @@ FROM python:3.14-slim
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
-# Diretório de trabalho
+# Diretório base da aplicação
 WORKDIR /app
 
 # Copia e instala dependências Python
-COPY requirements.txt requirements-prod.txt ./
+COPY requirements-prod.txt ./
+COPY backend/requirements.txt ./backend/requirements.txt
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements-prod.txt
 
@@ -18,6 +19,9 @@ RUN chmod +x /entrypoint.sh
 
 # Copia código da aplicação
 COPY . .
+
+# manage.py e o pacote config ficam dentro de backend/
+WORKDIR /app/backend
 
 # Porta do Gunicorn
 EXPOSE 8000
