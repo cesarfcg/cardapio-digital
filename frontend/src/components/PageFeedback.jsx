@@ -1,12 +1,12 @@
-import { Alert, Box, Button, CircularProgress } from '@mui/material'
-import { mensagemDeErro } from '../api/client'
+import { Alert, Box, Button, CircularProgress } from "@mui/material";
+import { mensagemDeErro } from "../api/client";
 
 export function Carregando() {
   return (
-    <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
+    <Box sx={{ display: "flex", justifyContent: "center", py: 6 }}>
       <CircularProgress />
     </Box>
-  )
+  );
 }
 
 export function Erro({ erro, tentarNovamente }) {
@@ -20,15 +20,14 @@ export function Erro({ erro, tentarNovamente }) {
           </Button>
         ) : null
       }
-      sx={{ my: 2 }}
-    >
+      sx={{ my: 2 }}>
       {mensagemDeErro(erro)}
     </Alert>
-  )
+  );
 }
 
 export function mensagensDeCampo(erro, campo) {
-  const valor = erro?.dados?.[campo]
-  if (!valor) return ''
-  return Array.isArray(valor) ? valor.join(' ') : String(valor)
+  const valor = erro?.dados?.[campo];
+  if (!valor) return "";
+  return Array.isArray(valor) ? valor.join(" ") : String(valor);
 }

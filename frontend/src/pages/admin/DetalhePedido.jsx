@@ -5,7 +5,7 @@ import { api } from "../../api/client";
 import { Carregando, Erro } from "../../components/PageFeedback";
 import { TituloPagina } from "../../components/TituloPagina";
 import { avancarPedido, cancelarPedido } from "../../services/pedidoService";
-import { formatarData, formatarMoeda, statusPedido } from "../../utils/formatacao";
+import { formatarData, formatarMoeda, statusPedido } from "../../formatos";
 
 export function DetalhePedido() {
   const { id } = useParams();

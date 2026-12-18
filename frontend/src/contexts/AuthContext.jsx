@@ -60,3 +60,5 @@ export function AuthProvider({ children }) {
 export function useAuth() {
   return useContext(AuthContext);
 }
+
+// um Provider guarda o estado e um hook (useAuth) o expõe para toda a árvore

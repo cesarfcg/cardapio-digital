@@ -1,5 +1,5 @@
 import { Box, Stack, Typography } from "@mui/material";
-import { formatarMoeda } from "../utils/formatacao";
+import { formatarMoeda } from "../formatos";
 
 export function ListaItensPedido({ itens = [] }) {
   return (

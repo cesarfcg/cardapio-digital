@@ -5,7 +5,7 @@ import { Carregando, Erro } from "../components/PageFeedback";
 import { useAuth } from "../contexts/AuthContext";
 import { useCart } from "../contexts/CartContext";
 import { obterProduto } from "../services/produtoService";
-import { formatarMoeda } from "../utils/formatacao";
+import { formatarMoeda } from "../formatos";
 
 export function DetalheProduto() {
   const { id } = useParams();

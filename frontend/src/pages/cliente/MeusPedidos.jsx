@@ -4,7 +4,7 @@ import { Link as RouterLink } from "react-router-dom";
 import { Carregando, Erro } from "../../components/PageFeedback";
 import { TituloPagina } from "../../components/TituloPagina";
 import { listarPedidos, obterPaginaPedidos } from "../../services/pedidoService";
-import { formatarData, formatarMoeda, statusPedido } from "../../utils/formatacao";
+import { formatarData, formatarMoeda, statusPedido } from "../../formatos";
 
 export function MeusPedidos() {
   const [pedidos, setPedidos] = useState([]);

@@ -18,7 +18,7 @@ import { Erro, mensagensDeCampo } from "../../components/PageFeedback";
 import { TituloPagina } from "../../components/TituloPagina";
 import { useCart } from "../../contexts/CartContext";
 import { criarPedido } from "../../services/pedidoService";
-import { formatarMoeda } from "../../utils/formatacao";
+import { formatarMoeda } from "../../formatos";
 
 export function Sacola() {
   const { itens, alterarQuantidade, remover, limpar } = useCart();

@@ -1,7 +1,7 @@
 import { Alert, Button, Chip, Stack, Typography } from "@mui/material";
 import { Link as RouterLink, Navigate, useLocation } from "react-router-dom";
 import { ListaItensPedido } from "../../components/ListaItensPedido";
-import { formatarMoeda, statusPedido } from "../../utils/formatacao";
+import { formatarMoeda, statusPedido } from "../../formatos";
 
 export function PedidoEnviado() {
   const { state } = useLocation();

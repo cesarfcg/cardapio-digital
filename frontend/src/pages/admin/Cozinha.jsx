@@ -5,7 +5,7 @@ import { buscarTodas } from "../../api/client";
 import { Carregando, Erro } from "../../components/PageFeedback";
 import { TituloPagina } from "../../components/TituloPagina";
 import { avancarPedido, cancelarPedido } from "../../services/pedidoService";
-import { hojeLocal } from "../../utils/formatacao";
+import { hojeLocal } from "../../formatos";
 
 const etapasCozinha = [
   { status: "recebido", titulo: "Recebidos", proximo: "Avançar para preparo" },

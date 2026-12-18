@@ -17,9 +17,21 @@ python -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 python manage.py migrate
-python manage.py createsuperuser
+python manage.py loaddata .\fixtures\dados.json
 python manage.py runserver
 ```
+
+Execute o comando `python manage.py loaddata .\fixtures\dados.json` dentro da pasta `backend`, depois das migrações. Ele carrega os usuários, categorias, produtos e pedidos de demonstração.
+
+#### Logins de teste
+
+Use estas credenciais na tela de login (o campo de usuário aceita o e-mail):
+
+| Perfil | Usuário | Senha |
+|---|---|---|
+| Administrador | `admin@example.com` | `SenhaForte123!` |
+| Usuário comum (Ana) | `ana@example.com` | `SenhaForte123!` |
+| Usuário comum (Bruno) | `bruno@example.com` | `SenhaForte123!` |
 
 O cadastro de clientes é feito pela tela de criar conta. O superusuário é o administrador. Cadastre categorias e produtos no admin do Django em `http://127.0.0.1:8000/admin/`.
 

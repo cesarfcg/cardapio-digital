@@ -19,7 +19,7 @@ import { api, buscarTodas } from "../../api/client";
 import { Carregando, Erro } from "../../components/PageFeedback";
 import { TituloPagina } from "../../components/TituloPagina";
 import { atualizarProduto, listarProdutos, listarProdutosMaisPedidos } from "../../services/produtoService";
-import { formatarMoeda } from "../../utils/formatacao";
+import { formatarMoeda } from "../../formatos";
 import AddIcon from '@mui/icons-material/Add';
 
 export function Produtos() {

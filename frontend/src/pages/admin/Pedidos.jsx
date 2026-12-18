@@ -25,7 +25,7 @@ import { useNavigate } from "react-router-dom";
 import { Carregando, Erro } from "../../components/PageFeedback";
 import { TituloPagina } from "../../components/TituloPagina";
 import { listarPedidos, obterPaginaPedidos, obterTotalVendido } from "../../services/pedidoService";
-import { formatarData, formatarMoeda, hojeLocal, statusPedido } from "../../utils/formatacao";
+import { formatarData, formatarMoeda, hojeLocal, statusPedido } from "../../formatos";
 import FilterListAltIcon from "@mui/icons-material/FilterListAlt";
 
 export function Pedidos() {

@@ -8,7 +8,7 @@ import { TituloPagina } from "../../components/TituloPagina";
 import { useCart } from "../../contexts/CartContext";
 import { cancelarPedido } from "../../services/pedidoService";
 import { obterProduto } from "../../services/produtoService";
-import { formatarMoeda, statusPedido } from "../../utils/formatacao";
+import { formatarMoeda, statusPedido } from "../../formatos";
 
 export function AcompanharPedido() {
   const { id } = useParams();
