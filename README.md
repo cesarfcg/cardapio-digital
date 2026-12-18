@@ -79,7 +79,7 @@ O contrato completo e interativo está no Swagger. A API valida permissões e re
 
 - API: `https://cardapio-digital.spaincentral.cloudapp.azure.com/api/`
 - Documentação Swagger: `https://cardapio-digital.spaincentral.cloudapp.azure.com/api/docs/`
-- Cliente web: endereço público pendente.
+- Cliente web: [endereço público pendente.](https://cardapio-digital-pos.vercel.app/)
 
 O backend lê `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, `DJANGO_ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS` e `CSRF_TRUSTED_ORIGINS` do ambiente. Em produção, configure esses valores no servidor, por exemplo:
 
