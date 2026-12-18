@@ -149,6 +149,7 @@ AUTH_USER_MODEL = 'usuarios.Usuario'
 
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:5173',
+    'https://cardapio-digital-pos.vercel.app'
 ]
 CSRF_TRUSTED_ORIGINS = [
     origin.strip() for origin in os.environ.get('CSRF_TRUSTED_ORIGINS', '').split(',') if origin.strip()
